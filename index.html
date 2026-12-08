@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peta Mitra Industri</title>
+<link rel="icon" href="assets/logo-smk.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="hsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb21c"/><stop offset="1" stop-color="#f0582a"/></linearGradient>
+<symbol id="hs" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="url(#hsg)"/>
+<g stroke="#17233f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 17l8-3 4 15-8 3z" fill="#2951d6"/><path d="M45 17l-8-3-4 15 8 3z" fill="#c9252d"/>
+<path d="M11 16c5-1 8-4 13-3l5 2 8 0-3 13-5 3c-3 4-6 6-8 4l-10-8z" fill="#fff"/>
+<path d="M24 16l-7 7c1 4 5 3 9-1l9 8" fill="none"/>
+<path d="M31 34l-5-5M27 37l-5-5M21 36l-3-3" fill="none"/>
+</g></symbol></defs></svg>
+<header>
+<div class="top"><div class="brand"><img id="logo" src="assets/logo-smk.png" alt="Logo SMK Budi Mandiri"><div><h1>Peta Mitra Industri</h1><p>SMK Budi Mandiri Tanjungsari · Membangun jejaring dunia kerja</p></div></div>
+<nav class="tabs"><button id="tabMap" aria-pressed="true">🗺 Peta</button><button id="tabData" aria-pressed="false">📋 Data Industri</button></nav><div class="stats" id="stats"></div><button id="full">⛶ Layar penuh</button></div>
+</header>
+<div class="tools" id="tools">
+<div class="bar" id="filters"></div>
+<div class="bar" id="regions"></div>
+</div>
+<main id="mapmain">
+<div id="mapbox"><div id="tiles"></div><svg id="map" role="img" aria-label="Peta lokasi industri"></svg>
+<div class="modes" id="modes"><button data-m="sat" aria-pressed="true">🛰 Satelit</button><button data-m="jalan" aria-pressed="false">🛣 Jalan</button><button data-m="simpel" aria-pressed="false">Sederhana (offline)</button></div>
+<div class="legend"><span><img src="assets/logo-smk.png" alt="" height="26">Sekolah</span><span><svg width="24" height="24"><use href="#hs" width="24" height="24"/></svg>Industri</span></div>
+<div id="attr"></div>
+<div class="zoom"><button id="zi" aria-label="Perbesar">+</button><button id="zo" aria-label="Perkecil">−</button></div></div>
+<aside>
+<div id="detail"></div>
+<ul id="list"></ul>
+<div class="note">Posisi titik adalah perkiraan berdasarkan alamat (tingkat kecamatan/jalan), bukan koordinat GPS. Gunakan tautan Google Maps untuk lokasi persis.</div>
+</aside>
+</main>
+<section id="data" hidden>
+<div class="dbar">
+<button class="primary" id="add">+ Tambah industri</button>
+<input id="q" type="search" placeholder="Cari nama, kontak, alamat…" aria-label="Cari">
+<select id="fs" aria-label="Saring status"></select>
+<span id="count"></span>
+<span style="flex:1"></span>
+<button id="csv">Unduh Excel (CSV)</button>
+<button id="bak">Simpan cadangan</button>
+<button id="res">Pulihkan cadangan</button>
+<button id="reset">Kembali ke data awal</button>
+<input id="file" type="file" accept=".json" hidden>
+</div>
+<div class="wrap"><table><thead>
+<tr><th rowspan="2">NO</th><th rowspan="2">NAMA PERUSAHAAN</th><th rowspan="2">NAMA LENGKAP (PIC)</th><th rowspan="2">NO HANDPHONE</th><th rowspan="2">ALAMAT PERUSAHAAN</th><th rowspan="2">STATUS</th><th rowspan="2">TANGGAL BERAKHIRNYA MOU</th><th colspan="5">JENIS KERJASAMA</th><th rowspan="2">AKSI</th></tr>
+<tr class="sub"><th>Penyelarasan Kurikulum</th><th>PKL</th><th>Kunjungan Industri</th><th>Magang Guru/Murid</th><th>Rekrutmen Tenaga Kerja</th></tr>
+</thead><tbody id="rows"></tbody></table></div>
+</section>
+<dialog id="dlg"><form id="form" novalidate>
+<h2 id="ftitle"></h2>
+<label>NO<input name="n" type="number" min="1" step="1"></label>
+<label>Nama Perusahaan *<input name="nm"></label>
+<label>Nama Lengkap (PIC)<input name="kontak"></label>
+<label>No Handphone<input name="hp" inputmode="tel"></label>
+<label class="full">Alamat Perusahaan<input name="al"></label>
+<label>Status<select name="s"></select></label>
+<label>Tanggal Berakhirnya MoU<input name="mou" type="date"></label>
+<fieldset id="fks"><legend>Jenis Kerjasama</legend></fieldset>
+<label class="full">Link Google Maps atau koordinat<input name="pos" placeholder="tempel di sini" autocomplete="off"></label>
+<div class="full" id="posinfo" aria-live="polite"></div>
+<div class="full" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" id="cari">🔎 Cari di Google Maps</button></div>
+<div class="full" style="font-size:12px;color:var(--mut)">Di Google Maps: buka lokasi perusahaan, salin alamat panjang dari kotak alamat browser, lalu tempel di sini. Bisa juga klik kanan lokasinya dan salin angka koordinat. Jika dikosongkan, perusahaan hanya muncul di daftar.</div>
+<div class="full foot"><div class="err" id="ferr" role="alert"></div><button type="button" id="cancel">Batal</button><button class="primary" type="button" id="simpan">💾 Simpan</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="js/wilayah.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
